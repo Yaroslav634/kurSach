@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфигуратор оборудования | АО "Электрощит-Самара"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>АО "Электрощит-Самара"</h1>
+            </div>
+            <p>Производство электрощитового оборудования с 1942 года</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#main" class="nav-link active">Главная</a>
+            <a href="#catalog" class="nav-link">Каталог</a>
+            <a href="#configurator" class="nav-link">Конфигуратор</a>
+            <a href="#orders" class="nav-link">Мои заявки</a>
+            <a href="#about" class="nav-link">О компании</a>
+            <a href="#contacts" class="nav-link">Контакты</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="main" class="page active">
+            <h2>Конфигуратор и расчёт стоимости щитового оборудования</h2>
+            
+            <div class="hero">
+                <p>Создайте индивидуальную конфигурацию оборудования и получите коммерческое предложение</p>
+                <button class="btn-primary" onclick="showPage('configurator')">Перейти к конфигуратору</button>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>Надёжность</h3>
+                    <p>Оборудование соответствует ГОСТ и ПУЭ</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Индивидуальность</h3>
+                    <p>Конфигурация под ваши требования</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Качество</h3>
+                    <p>Производство с 1942 года</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Доставка</h3>
+                    <p>По всей России и СНГ</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">80+</span>
+                    <span class="stat-label">Лет на рынке</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10000+</span>
+                    <span class="stat-label">Объектов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">Моделей</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Поддержка</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="page">
+            <h2>Каталог продукции</h2>
+            <div class="catalog-grid" id="catalogGrid"></div>
+        </section>
+
+        <section id="configurator" class="page">
+            <h2>Конфигуратор оборудования</h2>
+            
+            <div class="configurator-container">
+                <form id="configForm" class="configurator-form">
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="model">Модель шкафа:</label>
+                            <select id="model" name="model" required>
+                                <option value="">Выберите модель</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="voltage">Напряжение (кВ):</label>
+                            <input type="number" id="voltage" min="0.4" max="10" step="0.1" value="0.4" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Тип выключателя:</label>
+                            <div class="radio-group" id="breakerGroup"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Дополнительные опции:</label>
+                            <div class="checkbox-group" id="optionsGroup"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-column">
+                        <div class="form-group">
+                            <label for="quantity">Количество шкафов:</label>
+                            <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ip">Степень защиты (IP):</label>
+                            <select id="ip" name="ip" required>
+                                <option value="IP20">IP20</option>
+                                <option value="IP31">IP31</option>
+                                <option value="IP44">IP44</option>
+                                <option value="IP54">IP54</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customer">Название заказчика:</label>
+                            <input type="text" id="customer" name="customer" placeholder="ООО 'Пример'" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact">Контактное лицо:</label>
+                            <input type="text" id="contact" name="contact" placeholder="Иванов И.И." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="contact@company.ru" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Телефон:</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+7 (XXX) XXX-XX-XX" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Примечания:</label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Дополнительные требования..."></textarea>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="result-section">
+                    <h3>Результат расчёта</h3>
+                    <table class="cost-table">
+                        <tr>
+                            <td>Базовая стоимость:</td>
+                            <td id="baseCost">0 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Выключатель:</td>
+                            <td id="breakerCost">0 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Опции:</td>
+                            <td id="optionsCost">0 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Коэффициент IP:</td>
+                            <td id="ipFactor">1.0x</td>
+                        </tr>
+                        <tr class="total">
+                            <td>Итого за 1 шт:</td>
+                            <td id="unitCost">0 ₽</td>
+                        </tr>
+                        <tr class="grand-total">
+                            <td><strong>Общая стоимость:</strong></td>
+                            <td id="totalCost">0 ₽</td>
+                        </tr>
+                    </table>
+
+                    <button class="btn-submit" onclick="saveOrder()">Сохранить заявку</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders" class="page">
+            <h2>Мои заявки</h2>
+            <div class="orders-controls">
+                <button class="btn-secondary" onclick="clearAllOrders()">Очистить все</button>
+                <button class="btn-secondary" onclick="exportOrders()">Экспорт</button>
+            </div>
+            <div class="orders-list" id="ordersList"></div>
+        </section>
+
+        <section id="about" class="page">
+            <h2>О компании</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>АО "Электрощит-Самара"</h3>
+                    <p>Ведущее предприятие России в области производства электротехнического оборудования с 1942 года.</p>
+                    
+                    <h4>Наша история</h4>
+                    <p>Основанное в годы Великой Отечественной войны, предприятие прошло путь от ремонтных мастерских до современного высокотехнологичного производства.</p>
+                    
+                    <h4>Направления деятельности</h4>
+                    <ul>
+                        <li>Производство распределительных устройств 0.4-10 кВ</li>
+                        <li>Изготовление щитового оборудования</li>
+                        <li>Комплектные трансформаторные подстанции</li>
+                        <li>Проектирование и монтаж</li>
+                        <li>Пусконаладочные работы</li>
+                    </ul>
+                    
+                    <h4>Сертификация</h4>
+                    <p>Вся продукция сертифицирована и соответствует требованиям ГОСТ Р, ПУЭ, ТР ТС 004/2011.</p>
+                </div>
+                
+                <div class="about-image">
+                    <div class="image-placeholder">
+                      <img src="c:\Users\Ярослав\source\repos\Вирус1\Вирус1\аа.jpg">
+                        <p>Производственный цех</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="page">
+            <h2>Контакты</h2>
+            
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <h3>Адрес</h3>
+                    <p>443010, г. Самара, ул. Электрощитовская, д. 1</p>
+                    
+                    <h3>Телефоны</h3>
+                    <p>Отдел продаж: <a href="tel:+78462654321">+7 (846) 265-43-21</a></p>
+                    <p>Техподдержка: <a href="tel:+78462654322">+7 (846) 265-43-22</a></p>
+                    
+                    <h3>Email</h3>
+                    <p>info@elektroshchit-samara.ru</p>
+                    <p>sales@elektroshchit-samara.ru</p>
+                    
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 8:00 - 17:00</p>
+                    <p>Сб-Вс: выходные</p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Обратная связь</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Ваш email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Тема" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Сообщение" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-placeholder">
+                <p>Карта расположения предприятия</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>АО "Электрощит-Самара"</h4>
+                <p>Производство электрощитового оборудования</p>
+                <p>с 1942 года</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Контакты</h4>
+                <p>+7 (846) 265-43-21</p>
+                <p>info@elektroshchit-samara.ru</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>Быстрые ссылки</h4>
+                <a href="#configurator">Конфигуратор</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О компании</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 АО "Электрощит-Самара". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle"></h3>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
